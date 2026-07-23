@@ -211,7 +211,7 @@ func isWindowMinimized(hwnd syscall.Handle) bool {
 }
 
 func isToolWindow(hwnd syscall.Handle) bool {
-	r, _, _ := procGetWindowLongW.Call(uintptr(hwnd), uintptr(int32(GWL_EXSTYLE)))
+	r, _, _ := procGetWindowLongW.Call(uintptr(hwnd), ^uintptr(19))  // -20 as unsigned
 	return r&WS_EX_TOOLWINDOW != 0
 }
 
@@ -258,7 +258,7 @@ func enumWindows() []windowInfo {
 		if title == "" || title == "Program Manager" {
 			return 1
 		}
-		owner, _, _ := procGetWindowLongW.Call(uintptr(h), uintptr(int32(GW_OWNER)))
+		owner, _, _ := procGetWindowLongW.Call(uintptr(h), ^uintptr(7))  // -8 as unsigned
 		if owner != 0 {
 			return 1
 		}
